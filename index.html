@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Explore The World</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Arial, sans-serif;
+}
+body{
+  background-image:url("background\ image.png");
+  background-repeat:no-repeat;
+  background-position:center;
+  background-size:cover;
+  color:white;
+}
+
+#menu-toggle{ display:none; }
+.hamburger{
+  position:fixed;
+  top:18px;
+  left:20px;
+  font-size:28px;
+  cursor:pointer;
+  z-index:1001;
+}
+
+.sidebar{
+  position:fixed;
+  top:0;
+  left:-260px;
+  width:260px;
+  height:100%;
+  background:rgba(0,0,0,0.65);
+  backdrop-filter:blur(6px);
+  padding-top:80px;
+  transition:0.4s;
+}
+
+#menu-toggle:checked ~ .sidebar{
+  left:0;
+}
+
+.sidebar a{
+  display:block;
+  padding:15px 30px;
+  color:white;
+  text-decoration:none;
+  font-size:18px;
+}
+
+.sidebar a:hover{
+  background:rgba(255,255,255,0.15);
+}
+.close{
+  position:absolute;
+  top:20px;
+  right:20px;
+  font-size:22px;
+  cursor:pointer;
+}
+.top-nav{
+  position:fixed;
+  top:0;
+  width:100%;
+  padding:15px 60px;
+  display:flex;
+  justify-content:center;
+  gap:30px;
+  background:rgba(0,0,0,0.3);
+  backdrop-filter:blur(6px);
+}
+
+.top-nav a{
+  color:white;
+  text-decoration:none;
+}
+.dropdown{ position:relative; }
+
+.dropdown-content{
+  display:none;
+  position:absolute;
+  top:30px;
+  background:rgba(0,0,0,0.8);
+}
+
+.dropdown-content a{
+  display:block;
+  padding:10px 20px;
+}
+
+.dropdown:hover .dropdown-content{
+  display:block;
+}
+.hero{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  background:rgba(0,0,0,0.25);
+}
+
+.hero h1{
+  font-size:48px;
+  letter-spacing:2px;
+}
+
+.hero p{
+  margin:15px 0;
+  font-size:18px;
+}
+
+.hero button{
+  padding:12px 30px;
+  background:transparent;
+  border:2px solid white;
+  color:white;
+  cursor:pointer;
+}
+
+.hero button:hover{
+  background:white;
+  color:black;
+}
+.gallery-section{
+  padding:60px;
+  background:#f4f4f4;
+  color:black;
+}
+
+.gallery-section h2{
+  text-align:center;
+  margin-bottom:30px;
+}
+
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+}
+
+.gallery div{
+  height:200px;
+  background-size:cover;
+  background-position:center;
+  position:relative;
+  overflow:hidden;
+}
+
+.gallery div::after{
+  content:"view ";
+  position:absolute;
+  inset:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:rgba(0,0,0,0.5);
+  color:white;
+  font-size:20px;
+  opacity:0;
+  transition:0.4s ;
+}
+
+.gallery div:hover::after{
+  opacity:1;
+}
+@media(max-width:768px){
+  .top-nav{
+    display:none;
+  }
+  .hero h1{
+    font-size:32px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<input type="checkbox" id="menu-toggle">
+
+<label for="menu-toggle" class="hamburger">☰</label>
+
+<div class="sidebar">
+  <label for="menu-toggle" class="close">✖</label>
+  <a href="#">🧭 Explore</a>
+  <a href="#">🖼️ Gallery</a>
+  <a href="#">❤️ Favorites</a>
+  <a href="#">⬆️ Upload Photo</a>
+  <a href="#">✉️ Contact</a>
+</div>
+
+<div class="top-nav">
+  <a href="#">Home</a>
+  <a href="#">About</a>
+  <div class="dropdown">
+    <a href="#">Destinations ▾</a>
+    <div class="dropdown-content">
+      <a href="#">Asia</a>
+      <a href="#">Europe</a>
+      <a href="#">Africa</a>
+    </div>
+  </div>
+  <a href="#">Gallery</a>
+  <a href="#">Stories</a>
+  <a href="#">Plan Trip</a>
+</div>
+
+<div class="hero">
+  <h1>EXPLORE THE WORLD</h1>
+  <p>Discover Amazing Places Around the Globe</p>
+  <button>LEARN MORE</button>
+</div>
+
+<section class="gallery-section">
+  <h2>OUR GALLERY</h2>
+  <div class="gallery">
+    <div style="background-image:url('image1.png')"></div>
+    <div style="background-image:url('image2.png')"></div>
+    <div style="background-image:url('image3.png')"></div>
+    <div style="background-image:url('image4.png')"></div>
+    <div style="background-image:url('image5.png')"></div>
+    <div style="background-image:url('image6.png')"></div>
+    <div style="background-image:url('image7.png')"></div>
+    <div style="background-image:url('image8.png')"></div>
+    <div style="background-image:url('image9.png')"></div>
+  </div>
+</section>
+
+</body>
+</html>
